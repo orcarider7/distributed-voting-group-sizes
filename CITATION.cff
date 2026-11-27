@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Cite this note and its verification code. The README credits the underlying theorems."
+title: "How much is knowing group size worth in distributed voting?"
+type: software
+authors:
+  - given-names: Yingbo
+    family-names: Sun
+    website: "https://github.com/orcarider7"
+repository-code: "https://github.com/orcarider7/distributed-voting-group-sizes"
+date-released: 2026-11-26
+keywords:
+  - computational social choice
+  - distributed voting
+  - metric distortion
+  - convex-weight random dictator
