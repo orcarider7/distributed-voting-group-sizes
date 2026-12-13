@@ -4,7 +4,11 @@
 
 Two groups, one with one voter and the other with three, each nominate a candidate. If the final rule knows which group is smaller, it can draw that group's nominee with probability **5/8**. The worst-case expected cost is then **9/4** times optimal. If the rule must commit before learning which group is smaller, the best it can guarantee is **8/3**. Here both groups count equally when measuring cost. These are worst-case guarantees for the lotteries defined below, over elections of any geometry.
 
-**Connection to an open question.** Section 7 of the NeurIPS paper asks about the gap between two bounds in Table 2. For fully randomized voting and average-of-averages cost, the bounds meet at $3-2/n$ when only the number of voters $n$ is fixed, the second stage knows the sizes and selects a group's nominee, and the partitions and candidate counts may vary. The upper bound follows by adapting a published weighting rule. The paper supplies the matching lower bound. [Original discussion, §7](https://proceedings.neurips.cc/paper_files/paper/2025/file/2c9fc7eb37ac4cb85f7a665c6dc2f319-Paper-Conference.pdf#page=10)
+## Group information and the published bounds
+
+Distributed voting shortens the messages sent to the final stage to one nomination per group. Under average-of-averages cost, an individual in a small group carries more weight than one in a large group. A uniform draw of nominees treats groups symmetrically, but the worst-case cost also depends on the probability that each individual supplies a nomination. This makes the sizes available to the final stage relevant even though the stage sees only one candidate name per group.
+
+Section 7 of Abam et al. asks about the gap between two bounds in Table 2. For fully randomized voting and average-of-averages cost, the bounds meet at $3-2/n$ when only the number of voters $n$ is fixed, the second stage knows the sizes and selects a group's nominee, and the partitions and candidate counts may vary. The upper bound applies the 2011 Convex-weight Random Dictator rule to the group weights. The 2025 paper supplies the matching lower bound. The separate extension below concerns a rule that must choose its group lottery before learning which of several possible size vectors applies. [Abam et al., Table 2 and §7](https://proceedings.neurips.cc/paper_files/paper/2025/file/2c9fc7eb37ac4cb85f7a665c6dc2f319-Paper-Conference.pdf#page=10) · [Meir et al., Theorem 19](https://www.ifaamas.org/Proceedings/aamas2011/papers/C2_R47.pdf)
 
 ## What the 2025 paper reports
 
@@ -43,7 +47,7 @@ For the Table 2 comparison, let one mechanism use the known group sizes on every
 
 ## If the second stage must commit before learning the sizes
 
-Suppose the actual size vector is known to belong to a finite nonempty set $S$. The group labels are fixed. Each group can sample its own members, but the second stage must use **one lottery** for every size vector in $S$. This is a worst-case question, so it needs no probabilities on the scenarios.
+Suppose the actual size vector is known to belong to a finite nonempty set $S$. The group labels are fixed and each group can sample its own members. The second stage must use **one report-independent lottery** for every size vector in $S$. The analysis takes group membership and the available size information as given, and assumes that each reported favorite agrees with its voter's metric ranking. This is a worst-case question, so it needs no probabilities on the scenarios.
 
 Let $u_g=\max_{\mathbf n\in S}n_g$ and $b_g=k-1/u_g$. For any $h$,
 
